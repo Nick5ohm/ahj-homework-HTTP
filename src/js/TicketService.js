@@ -1,15 +1,54 @@
-/**
- *  Класс для связи с сервером.
- *  Содержит методы для отправки запросов на сервер и получения ответов
- * */
+import createRequest from './api/createRequest';
+
 export default class TicketService {
-  list(callback) {}
+  constructor(baseUrl = 'http://localhost:7070') {
+    this.baseUrl = baseUrl;
+  }
 
-  get(id, callback) {}
+  list(callback) {
+    createRequest({
+      url: `${this.baseUrl}/?method=allTickets`,
+      method: 'GET',
+    })
+      .then((data) => callback(null, data))
+      .catch((err) => callback(err));
+  }
 
-  create(data, callback) {}
+  get(id, callback) {
+    createRequest({
+      url: `${this.baseUrl}/?method=ticketById&id=${id}`,
+      method: 'GET',
+    })
+      .then((data) => callback(null, data))
+      .catch((err) => callback(err));
+  }
 
-  update(id, data, callback) {}
+  create(data, callback) {
+    createRequest({
+      url: `${this.baseUrl}/?method=createTicket`,
+      method: 'POST',
+      data,
+    })
+      .then((res) => callback(null, res))
+      .catch((err) => callback(err));
+  }
 
-  delete(id, callback) {}
+  update(id, data, callback) {
+    createRequest({
+      url: `${this.baseUrl}/?method=updateById&id=${id}`,
+      method: 'POST',
+      data,
+    })
+      .then((res) => callback(null, res))
+      .catch((err) => callback(err));
+  }
+
+  delete(id, callback) {
+    createRequest({
+      url: `${this.baseUrl}/?method=deleteById&id=${id}`,
+      method: 'GET',
+    })
+      .then((res) => callback(null, res))
+      .catch((err) => callback(err));
+  }
 }
