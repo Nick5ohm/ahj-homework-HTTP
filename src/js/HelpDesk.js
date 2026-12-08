@@ -69,7 +69,7 @@ export default class HelpDesk {
       if (!ticketEl) return;
 
       const { id } = ticketEl.dataset;
-      const ticket = this.tickets.find((item) => item.id === id);
+      const ticket = this.tickets.find((item) => String(item.id) === String(id));
       if (!ticket) return;
 
       if (e.target.closest('.ticket-status')) {

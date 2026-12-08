@@ -1,6 +1,22 @@
 export default class TicketForm {
   constructor() {
     this.modalOverlay = null;
+    this.handleKeyDown = this.handleKeyDown.bind(this);
+  }
+
+  handleKeyDown(e) {
+    if (e.key === 'Escape') {
+      this.close();
+    }
+  }
+
+  bindOverlayClose(overlay) {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        this.close();
+      }
+    });
+    document.addEventListener('keydown', this.handleKeyDown);
   }
 
   openFormModal({ title, name = '', description = '', onSubmit }) {
@@ -36,6 +52,8 @@ export default class TicketForm {
     descInput.value = description;
 
     overlay.querySelector('.cancel-btn').addEventListener('click', () => this.close());
+    this.bindOverlayClose(overlay);
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const trimmedName = nameInput.value.trim();
@@ -71,6 +89,8 @@ export default class TicketForm {
     `;
 
     overlay.querySelector('.cancel-btn').addEventListener('click', () => this.close());
+    this.bindOverlayClose(overlay);
+
     overlay.querySelector('.confirm-btn').addEventListener('click', () => {
       onConfirm();
       this.close();
@@ -81,6 +101,7 @@ export default class TicketForm {
   }
 
   close() {
+    document.removeEventListener('keydown', this.handleKeyDown);
     if (this.modalOverlay) {
       this.modalOverlay.remove();
       this.modalOverlay = null;
